@@ -1,0 +1,259 @@
+Got you 😭🔥 — I’ll give you exact step-by-step with commands + code only (no confusion) so you can literally follow and complete your lab.
+
+
+---
+
+✅ STEP 1: Create Maven Project (Standard Structure)
+
+👉 Option A (FAST – using command line)
+
+mvn archetype:generate -DgroupId=com.example.app \
+-DartifactId=my-app \
+-DarchetypeArtifactId=maven-archetype-quickstart \
+-DinteractiveMode=false
+
+👉 Folder structure (auto-created)
+
+my-app/
+ ├── pom.xml
+ └── src/
+     ├── main/java/com/example/app/App.java
+     └── test/java/com/example/app/AppTest.java
+
+
+---
+
+✅ STEP 2: Initialize Git & Push to GitHub
+
+cd my-app
+
+git init
+git add .
+git commit -m "Initial Maven project"
+
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/my-app.git
+git push -u origin main
+
+
+---
+
+✅ STEP 3: Clone into VS Code
+
+git clone https://github.com/YOUR_USERNAME/my-app.git
+cd my-app
+code .
+
+
+---
+
+✅ STEP 4: Modify Program (Sample Java Code)
+
+📄 src/main/java/com/example/app/App.java
+
+package com.example.app;
+
+public class App {
+    public static void main(String[] args) {
+        System.out.println("Hello Jenkins CI/CD 🚀");
+    }
+}
+
+
+---
+
+✅ STEP 5: Update pom.xml
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.example.app</groupId>
+    <artifactId>my-app</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <dependencies>
+        <!-- JUnit -->
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>4.13.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+
+
+---
+
+✅ STEP 6: Build Project in VS Code
+
+mvn clean install
+
+👉 Output should end with:
+
+BUILD SUCCESS
+
+
+---
+
+✅ STEP 7: Commit Changes
+
+git add .
+git commit -m "Updated Java program"
+git push origin main
+
+
+---
+
+✅ STEP 8: Jenkins Setup (Pipeline Project)
+
+👉 Install Plugins
+
+Git Plugin
+
+Pipeline Plugin
+
+Maven Integration Plugin
+
+
+
+---
+
+👉 Create New Job
+
+1. Open Jenkins
+
+
+2. Click New Item
+
+
+3. Name: my-app-pipeline
+
+
+4. Select: Pipeline
+
+
+
+
+---
+
+✅ STEP 9: Pipeline Script (IMPORTANT 🔥)
+
+👉 Paste this in Jenkins Pipeline Script
+
+pipeline {
+    agent any
+
+    tools {
+        maven 'Maven'
+        jdk 'JDK'
+    }
+
+    stages {
+
+        stage('Clone Repository') {
+            steps {
+                git 'https://github.com/YOUR_USERNAME/my-app.git'
+            }
+        }
+
+        stage('Build') {
+            steps {
+                sh 'mvn clean compile'
+            }
+        }
+
+        stage('Test') {
+            steps {
+                sh 'mvn test'
+            }
+        }
+
+        stage('Package') {
+            steps {
+                sh 'mvn package'
+            }
+        }
+
+    }
+
+    post {
+        success {
+            echo 'Build Successful 🎉'
+        }
+        failure {
+            echo 'Build Failed ❌'
+        }
+    }
+}
+
+
+---
+
+✅ STEP 10: Configure Tools in Jenkins
+
+Go to: 👉 Manage Jenkins → Global Tool Configuration
+
+Add:
+
+JDK → name: JDK
+
+Maven → name: Maven
+
+
+
+---
+
+✅ STEP 11: Run Pipeline
+
+1. Click Build Now
+
+
+2. Check Console Output
+
+
+
+
+---
+
+✅ FINAL FLOW (EXAM POINTS 💯)
+
+1. Create Maven project
+
+
+2. Push to GitHub
+
+
+3. Clone in VS Code
+
+
+4. Modify code
+
+
+5. Build using Maven
+
+
+6. Commit changes
+
+
+7. Create Jenkins Pipeline
+
+
+8. Write pipeline script
+
+
+9. Run CI/CD
+
+
+
+
+---
+
+If you want, I can also give: 👉 Viva answers
+👉 Diagram for CI/CD flow
+👉 OR make this into record-ready lab writeup (AIM, Procedure, Result)
